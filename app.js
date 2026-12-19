@@ -1123,7 +1123,6 @@ function renderMobileAgenda(){
    const row=element('button','flow-item','');
    const when=item.time!=null?formatTime(item.time):date?'All day':'No date';
    const title=element('span','flow-title',item.title);
-   title.style.borderColor=item.color||'#2f80ed';
    row.append(element('span','flow-time',when),title);
    row.onclick=()=>openAppointmentEditor(item);
    section.append(row);
