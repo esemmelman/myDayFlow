@@ -1,0 +1,163 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>myDayFlow</title>
+<link rel="stylesheet" href="style.css?v=0.8-m99.8">
+<link rel="stylesheet" href="agenda.css"></head><body>
+<div class="flow-bar"><div><strong>myDayFlow</strong><span id="syncStatus" class="sync-status" aria-live="polite">Local only</span></div>
+<button id="jumpToday">Today</button>
+<label class="picker" aria-label="Choose date"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 2v6m8-6v6"/></svg><input id="jumpDate" type="date" aria-label="Choose date"></label>
+<button id="accountBtn" type="button">Connect</button></div>
+<main id="flow" aria-label="Agenda"></main>
+<header class="toolbar"><div class="logo">DayFlow <span class="version">v0.8-m99.8</span></div>
+<div class="desktop-actions"><button id="listBtn" type="button" aria-label="Open List">List</button><button id="scheduleBtn" type="button" aria-pressed="false">Schedule</button><button id="weekBtn" type="button" aria-pressed="false">Week</button><button id="rowsBtn" type="button" aria-pressed="false">Rw</button><button id="weatherBtn" type="button" aria-haspopup="dialog">Wthr</button><button id="todayBtn">Today</button><button id="desktopFindBtn" type="button">Find</button><button id="manualAddBtn" type="button">Add</button></div>
+<nav id="androidNav" class="android-nav" aria-label="DayFlow menu"><button id="androidAdd" type="button" aria-label="Spk: add a task by voice">Spk</button><button id="androidCal" type="button">Cal</button><button id="androidList" type="button" aria-label="Open List">List</button><button id="androidSchedule" type="button" aria-pressed="false">Sch</button><button id="androidFind" type="button">Find</button><button id="androidAbout" type="button" aria-haspopup="true">More</button></nav>
+<form id="androidAddForm" class="android-add-form" hidden><input id="androidNewTask" enterkeyhint="go" autocomplete="off" aria-label="New task" placeholder="New task"><button type="submit">Add</button><button id="androidAddCancel" type="button">Cancel</button></form>
+<form id="androidSearchForm" class="android-search-form" hidden><input id="androidSearch" type="search" enterkeyhint="search" autocomplete="off" aria-label="Search tasks" placeholder="Search tasks"><button id="androidSearchCancel" type="button">Cancel</button></form>
+</header>
+<div id="androidPanel" class="android-panel" hidden></div>
+
+<div class="layout">
+<aside class="inbox-panel">
+<div class="new"><input id="newTask" placeholder="New task"><button id="addBtn" type="button" aria-label="Spk: add a task by voice">Spk</button></div>
+<ul id="inbox"></ul>
+</aside>
+
+<section class="calendar-panel">
+<div class="monthbar"><button id="prev">&lt;</button><h2 id="monthTitle"></h2><button id="next">&gt;</button></div>
+<div id="calendar"></div>
+</section>
+
+<section class="day-panel">
+<h2 id="dayTitle" class="day-title"></h2>
+<div class='allday'><div class="allday-header"><b>All Day</b><button id='addAllDay' aria-label="Add all-day appointment">+</button></div><div id='allDay'></div></div>
+<div id="timeline"></div>
+</section>
+
+<section class="mobile-agenda-panel">
+<div id="mobileAgenda"></div>
+</section>
+</div>
+<section id="calendarLayoutPanel" class="calendar-layout-panel" hidden>
+<div class="calendar-layout-sticky"><div class="calendar-layout-bar"><button id="calendarLayoutPrev" type="button" aria-label="Previous month">&lt;</button><h2 id="calendarLayoutTitle"></h2><button id="calendarLayoutNext" type="button" aria-label="Next month">&gt;</button></div>
+<div id="calendarLayoutWeekdaysScroll" class="calendar-layout-weekdays-scroll"><div id="calendarLayoutWeekdays" class="calendar-layout-weekdays"></div></div></div>
+<div id="calendarLayoutScroll" class="calendar-layout-scroll"><div id="calendarLayout" class="calendar-layout"></div></div>
+</section>
+<section id="schedulePanel" class="schedule-panel" hidden>
+<div class="schedule-bar"><h2>Schedule</h2><button id="scheduleCloseBtn" type="button" aria-label="Close schedule">&times;</button></div>
+<div id="scheduleList" class="schedule-list" tabindex="0" role="region" aria-label="Upcoming dates, scroll horizontally to view one date at a time"></div>
+</section>
+<section id="weekPanel" hidden aria-label="Week">
+<div class="week-bar">
+<button id="weekPrev" aria-label="Previous week">‹</button>
+<h2 id="weekTitle" aria-live="polite"></h2>
+<button id="weekNext" aria-label="Next week">›</button>
+<div class="week-actions">
+<button id="weekToday">Today</button>
+<button id="weekClose" aria-label="Close week">×</button>
+</div>
+</div>
+<div class="week-scroll"><div id="weekGrid"></div></div>
+</section>
+<section id="rowsPanel" class="rows-panel" hidden>
+<div class="schedule-bar"><h2 class="rows-heading"><span>Rows</span><span id="rowsNextItem" class="rows-next-item"></span><span id="rowsNextMinutes" class="rows-next-minutes"></span></h2><button id="rowsCloseBtn" type="button" aria-label="Close rows">&times;</button></div>
+<div id="rowsList" class="rows-scroll" tabindex="0" role="region" aria-label="Date rows; scroll horizontally to see all items"></div>
+</section>
+<div id="natDialog" class="modal" hidden>
+<div class="modal-backdrop" data-nat-close></div>
+<form id="natForm" class="appointment-editor" role="dialog" aria-modal="true" aria-label="Spk" aria-describedby="natStatus">
+<p class="visually-hidden" id="natStatus" role="status" aria-live="polite"></p>
+<label class="editor-field">Task<textarea id="natText" rows="3"></textarea></label>
+<div class="nat-actions"><button id="natListen" type="button">Speak again</button><button type="submit">Done</button><button type="button" data-nat-close>Cancel</button></div>
+<div id="natPreview" class="nat-preview" aria-live="polite" aria-atomic="true" hidden><strong id="natPreviewTitle"></strong><div id="natPreviewSchedule" hidden></div></div>
+</form>
+</div>
+<div id="authDialog" class="modal" hidden>
+<div class="modal-backdrop" data-auth-cancel></div>
+<form id="authForm" class="appointment-editor auth-editor" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+<div class="editor-header"><h2 id="authTitle">Connect DayFlow</h2><button type="button" class="editor-close" data-auth-cancel aria-label="Close">&times;</button></div>
+<p>Sign in to keep the same DayFlow tasks on Android and the browser.</p>
+<label class="editor-field">Email<input id="authEmail" type="email" autocomplete="email" required></label>
+<label class="editor-field">Password<span class="password-input"><input id="authPassword" type="password" autocomplete="current-password" minlength="6" required><button id="toggleAuthPassword" class="password-toggle" type="button" aria-label="Show password" aria-controls="authPassword" aria-pressed="false" title="Show password"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="password-eye-slash" d="m3 3 18 18"/></svg></button></span></label>
+<button class="auth-primary-action" type="submit">Sign in</button>
+<p id="authError" class="editor-error" aria-live="polite"></p>
+<div id="changePasswordFields" class="change-password-fields" hidden>
+<label class="editor-field">New password<input id="newPassword" type="password" autocomplete="new-password" minlength="6"></label>
+<label class="editor-field">Confirm new password<input id="confirmNewPassword" type="password" autocomplete="new-password" minlength="6"></label>
+<div><button id="cancelChangePasswordBtn" type="button">Cancel</button><button id="saveNewPasswordBtn" type="button">Save password</button></div>
+</div>
+<div id="notificationControls" class="notification-controls" hidden>
+<h3>Push notifications</h3>
+<p id="pushStatus">Push notifications are not enabled on this device.</p>
+<button id="enablePushBtn" type="button">Enable push notifications</button>
+</div>
+<div class="backup-controls" role="region" aria-labelledby="backupTitle">
+<h3 id="backupTitle">Data backup</h3>
+<p>Save a copy to this device, or merge tasks from an earlier DayFlow backup.</p>
+<button id="downloadBackupBtn" class="backup-primary-action" type="button">Download backup</button>
+<div class="backup-secondary-actions"><button id="restoreBackupBtn" type="button">Restore file</button><button id="restoreSnapshotBtn" type="button">Restore latest snapshot</button></div>
+<input id="restoreBackupFile" type="file" accept="application/json,.json" hidden>
+</div>
+<div class="auth-secondary-actions"><button id="signOutBtn" type="button" class="danger" hidden>Sign out</button><button id="changePasswordBtn" type="button" hidden>Change password</button><button id="signUpBtn" type="button">Create account</button></div>
+</form>
+</div>
+<div id="desktopSearchDialog" class="modal" hidden>
+<div class="modal-backdrop" data-search-cancel></div>
+<div class="appointment-editor search-editor" role="dialog" aria-modal="true" aria-labelledby="desktopSearchTitle">
+<div class="editor-header"><h2 id="desktopSearchTitle">Find</h2><button type="button" class="editor-close" data-search-cancel aria-label="Close">&times;</button></div>
+<label class="editor-field">Search tasks and notes<input id="desktopSearch" type="search" autocomplete="off" placeholder="Search tasks"></label>
+<div id="desktopSearchResults" class="search-results" aria-live="polite"></div>
+</div>
+</div>
+<div id="confirmationDialog" class="modal" hidden>
+<div class="modal-backdrop" data-confirm-no></div>
+<div class="appointment-editor confirmation-editor" role="dialog" aria-modal="true" aria-labelledby="confirmationTitle" aria-describedby="confirmationMessage">
+<h2 id="confirmationTitle">Please confirm</h2>
+<p id="confirmationMessage"></p>
+<div class="confirmation-actions"><button type="button" data-confirm-no>No</button><button id="confirmationYes" type="button">Yes</button></div>
+</div>
+</div>
+<div id="appointmentEditor" class="modal" hidden>
+<div class="modal-backdrop" data-editor-cancel></div>
+<form id="appointmentForm" class="appointment-editor" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+<div class="editor-header"><h2 id="editorTitle">Appointment</h2><button type="button" class="editor-close" data-editor-cancel aria-label="Close">&times;</button></div>
+<label class="editor-field">Title<input id="editorTaskTitle" required></label>
+<label class="editor-field">Date<input id="editorDate" type="date"></label>
+<label class="editor-check" id="editorWeeklyOption"><input id="editorWeekly" type="checkbox"><span id="editorWeeklyLabel">Repeat weekly</span></label>
+<label class="editor-field" id="editorRepeatThroughField" hidden>Repeat through<input id="editorRepeatThrough" type="date"></label>
+<label class="editor-check"><input id="editorAllDay" type="checkbox">All Day</label>
+<div class="editor-times"><label class="editor-field">Start Time<input id="editorStartTime" type="time" step="60"></label><label class="editor-field">End Time<input id="editorEndTime" type="time" step="60"></label></div>
+<fieldset id="editorReminderFields" class="reminder-fields">
+<legend>Reminder</legend>
+<label class="editor-check"><input id="editorReminderEnabled" type="checkbox">Remind me</label>
+<label class="editor-field">Minutes before<input id="editorReminderMinutes" type="number" min="1" max="10080" step="1"></label>
+<div class="reminder-channels"><label class="editor-check"><input id="editorReminderEmail" type="checkbox" checked>Email</label></div>
+<small id="editorReminderHelp">Reminders require a date, start time, and connected account.</small>
+</fieldset>
+<label class="editor-field">Notes<textarea id="editorNotes" rows="4"></textarea></label>
+<div id="editorNoteLinks" class="note-links" hidden><strong>Links</strong><div id="editorNoteLinkList"></div></div>
+<label class="editor-field">Color<input id="editorColor" type="color" value="#2f80ed"></label>
+<p id="editorError" class="editor-error" aria-live="polite"></p>
+<div class="editor-actions"><button id="editorDelete" type="button" class="danger" hidden>Delete</button><span></span><button type="submit">Save</button><button type="button" data-editor-cancel>Cancel</button></div>
+</form>
+</div>
+<dialog id="pageDialog" class="page-editor" aria-label="List">
+<div class="editor-header"><button id="pageClose" type="button" class="editor-close" aria-label="Close list">&times;</button></div>
+<iframe id="simplistFrame" title="Simple List" allow="microphone; clipboard-write" data-src="https://esemmelman.github.io/simplist/?v=1.2.15"></iframe>
+<p class="simplist-fallback"><a href="https://esemmelman.github.io/simplist/" target="_blank" rel="noopener">Open Simple List in a new tab</a></p>
+</dialog>
+<dialog id="weatherDialog" class="weather-dialog" aria-labelledby="weatherTitle">
+<div class="editor-header"><h2 id="weatherTitle">Hourly forecast</h2><form method="dialog"><button type="submit" class="editor-close" aria-label="Close forecast">&times;</button></form></div>
+<p id="weatherStatus" role="status"></p>
+<div id="weatherHours" class="weather-hours" role="region" aria-label="Seven-day hourly forecast" tabindex="0" hidden></div>
+<p id="weatherSource" class="weather-source" hidden></p>
+</dialog>
+
+<script src="page.js?v=0.8-m97"></script>
+<script src="list-transfer.js?v=0.8-m97"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js?v=0.8-m97"></script>
+<script src="app.js?v=0.8-m99.8"></script>
+<script src="weather.js?v=0.8-m99.3"></script>
+<script src="vendor/chrono-en.min.js?v=2.10.0"></script>
+<script src="nat.js?v=0.8-m97"></script>
+</body></html>
