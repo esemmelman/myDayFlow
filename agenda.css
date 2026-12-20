@@ -21,3 +21,11 @@ body .toolbar,body .layout,body #androidPanel {display:none!important}
 .flow-bar #voiceBox {display:block;width:100%;padding:0 6px;border:1px solid #9aa0a6;border-radius:5px;touch-action:manipulation;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .flow-bar #voiceBox[aria-pressed=true] {border-color:#b3261e;background:#fff2f1;color:#912018}
 #voiceNotice {width:min(100%,720px);margin:0 auto;padding:8px 14px;background:#eef3f8;font-size:14px;overflow-wrap:anywhere}
+.flow-bar #refreshAgenda {font-size:25px;width:44px;padding:0}
+#flow {overscroll-behavior-y:contain}
+#pullHint {text-align:center;padding:8px;color:#384957;font-size:14px}
+@media(max-width:400px){
+ .flow-bar {gap:1px;padding:8px}
+ .flow-bar>div {min-width:0}
+ .flow-bar button {padding:0 6px}
+}

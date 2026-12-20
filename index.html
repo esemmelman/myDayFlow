@@ -2,12 +2,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>myDayFlow</title>
 <link rel="stylesheet" href="style.css?v=0.8-m99.8">
-<link rel="stylesheet" href="agenda.css?v=5"></head><body>
+<link rel="stylesheet" href="agenda.css?v=6"></head><body>
 <div class="flow-bar"><div><button id=voiceBox type=button aria-pressed=false></button><span id="syncStatus" class="sync-status" aria-live="polite">Local only</span></div>
+<button id="refreshAgenda" type="button" aria-label="Refresh agenda" title="Refresh agenda">&#x21bb;</button>
 <button id="jumpToday">Today</button>
 <label class="picker" aria-label="Choose date"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 2v6m8-6v6"/></svg><input id="jumpDate" type="date" aria-label="Choose date"></label>
 <button id="accountBtn" type="button">Connect</button></div>
-<div id=voiceNotice role=status hidden></div><main id="flow" aria-label="Agenda"></main>
+<div id=voiceNotice role=status hidden></div><div id="pullHint" role="status" hidden></div><main id="flow" aria-label="Agenda"></main>
 <header class="toolbar"><div class="logo">DayFlow <span class="version">v0.8-m99.8</span></div>
 <div class="desktop-actions"><button id="listBtn" type="button" aria-label="Open List">List</button><button id="scheduleBtn" type="button" aria-pressed="false">Schedule</button><button id="weekBtn" type="button" aria-pressed="false">Week</button><button id="rowsBtn" type="button" aria-pressed="false">Rw</button><button id="weatherBtn" type="button" aria-haspopup="dialog">Wthr</button><button id="todayBtn">Today</button><button id="desktopFindBtn" type="button">Find</button><button id="manualAddBtn" type="button">Add</button></div>
 <nav id="androidNav" class="android-nav" aria-label="DayFlow menu"><button id="androidAdd" type="button" aria-label="Spk: add a task by voice">Spk</button><button id="androidCal" type="button">Cal</button><button id="androidList" type="button" aria-label="Open List">List</button><button id="androidSchedule" type="button" aria-pressed="false">Sch</button><button id="androidFind" type="button">Find</button><button id="androidAbout" type="button" aria-haspopup="true">More</button></nav>
@@ -160,4 +161,4 @@
 <script src="weather.js?v=0.8-m99.3"></script>
 <script src="vendor/chrono-en.min.js?v=2.10.0"></script>
 <script src="nat.js?v=0.8-m97"></script>
-<script src=voice.js?v=1></script></body></html>
+<script src=voice.js?v=1></script><script src="refresh.js?v=1"></script></body></html>
