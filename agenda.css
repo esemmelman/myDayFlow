@@ -13,8 +13,8 @@ body .toolbar,body .layout,body #androidPanel {display:none!important}
 #flow button {width:100%;display:flex;align-items:baseline;text-align:left;min-height:44px;padding:10px 0;color:inherit;background:transparent;border:0;border-radius:0;cursor:pointer;font:16px/1.5 Arial,sans-serif}
 #flow .flow-date {font-size:18px;font-weight:bold;justify-content:space-between}
 #flow .flow-date:after {content:'+';font-weight:400;color:#70757a}
-#flow .flow-item {min-height:38px;padding:7px 0}
+#flow .flow-item {min-height:32px;padding:4px 0}
 .flow-time {flex:0 0 90px;font-size:15px;font-variant-numeric:tabular-nums;color:#4c5055}
-.flow-title {overflow-wrap:anywhere}
+.flow-title {overflow-wrap:anywhere;font-weight:700}
 #flow button:active,.flow-bar button:active {background:#f1f3f4}
 .empty {margin:4px 0 16px;font-size:14px;color:#5f6368}
